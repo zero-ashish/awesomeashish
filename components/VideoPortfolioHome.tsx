@@ -11,6 +11,7 @@ import { getYouTubeThumbnailUrl, getYouTubeVideoId } from '@/lib/youtube'
 // import premiereIcon from '@/assets/hero/premiore_pro.png'
 
 const aiVideos = [
+  { title: 'Story 00', type: 'Story', url: 'https://youtube.com/shorts/U48Y5GNbIhQ?feature=share' },
   { title: 'Story 01', type: 'Story', url: 'https://youtube.com/shorts/7uHJ9H7OdB8' },
   { title: 'Story 02', type: 'Story', url: 'https://youtube.com/shorts/zfXz2QNDdR0' },
   { title: 'Story 03', type: 'Story', url: 'https://youtube.com/shorts/Gke3twjPPiE' },
