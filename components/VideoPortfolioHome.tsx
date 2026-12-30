@@ -161,11 +161,14 @@ export default function VideoPortfolioHome() {
 
       <section id="portfolio" className="mx-auto max-w-7xl px-5 py-12 sm:px-8 md:py-16">
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4"><div><p className="text-sm font-semibold uppercase tracking-[0.25em] text-lime-300">AI video edits</p><h2 className="mt-2 text-4xl font-extrabold sm:text-5xl">Shorts <span className="font-serif italic text-purple-400">that hold attention.</span></h2></div><p className="max-w-md text-sm leading-relaxed text-gray-400">A selection of AI-assisted stories and high-retention edits. Choose a video to watch it here.</p></div>
-        {(['Ultra Realistic Ads', 'Story', 'High Retention', 'Cartoon'] as const).map((category) => <div key={category} className="mb-12"><div className="mb-5 flex items-center gap-3"><h3 className="text-xl font-bold text-white">{category}</h3><span className="h-px flex-1 bg-white/10"/><span className="text-xs text-gray-500">{aiVideos.filter((video) => video.type === category).length} videos</span></div><div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{aiVideos.filter((video) => video.type === category).map((video) => <VideoCard key={video.url} {...video} short />)}</div></div>)}
+        {(['Ultra Realistic Ads', 'Story', 'High Retention', 'Cartoon'] as const).map((category) => {
+          const videos = aiVideos.filter((video) => video.type === category).slice(0, 6)
+          return <div key={category} className="mb-12"><div className="mb-5 flex items-center gap-3"><h3 className="text-xl font-bold text-white">{category}</h3><span className="h-px flex-1 bg-white/10"/><span className="text-xs text-gray-500">Showing {videos.length} videos</span></div><div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{videos.map((video) => <VideoCard key={video.url} {...video} short />)}</div><div className="mt-7 text-center"><a href="#contact" className="inline-flex items-center rounded-full border border-purple-400/60 px-6 py-3 text-sm font-semibold text-white transition hover:bg-purple-600/20">Want to see more? <span className="ml-2 text-lime-300">↗</span></a></div></div>
+        })}
       </section>
 
       <SectionTitle accent="Long-Form">Content</SectionTitle>
-      <section className="mx-auto grid max-w-7xl gap-6 px-5 pb-12 sm:px-8 sm:grid-cols-2 lg:grid-cols-3">{longFormWork.map((item) => <VideoCard key={item.title} {...item} />)}</section>
+      <section className="mx-auto max-w-7xl px-5 pb-12 sm:px-8"><div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{longFormWork.map((item) => <VideoCard key={item.title} {...item} />)}</div><div className="mt-7 text-center"><a href="#contact" className="inline-flex items-center rounded-full border border-purple-400/60 px-6 py-3 text-sm font-semibold text-white transition hover:bg-purple-600/20">Want to see more? <span className="ml-2 text-lime-300">↗</span></a></div></section>
 
       {/* Temporarily hidden; restore this block when short-form content is ready.
       <SectionTitle accent="Short-Form">Content</SectionTitle>
